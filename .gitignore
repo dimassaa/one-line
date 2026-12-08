@@ -1,0 +1,12 @@
+# dependencies (dev-only screenshot helper)
+node_modules/
+
+# generated site staging
+_site/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

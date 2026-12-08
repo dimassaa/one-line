@@ -1,0 +1,39 @@
+{
+  "name": "one-line",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn an image into a single continuous line drawing in the browser.",
+  "homepage": "https://dimassaa.github.io/one-line/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dimassaa/one-line.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dimassaa/one-line/issues"
+  },
+  "license": "MIT",
+  "author": "dimassaa",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test/test.js",
+    "shot": "node test/shot.js",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "single-line",
+    "line-art",
+    "contour",
+    "marching-squares",
+    "tsp",
+    "traveling-salesman",
+    "generative-art",
+    "creative-coding",
+    "canvas",
+    "svg",
+    "plotter",
+    "pen-plotter"
+  ],
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

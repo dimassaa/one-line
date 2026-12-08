@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Line — a single unbroken stroke</title>
+<meta name="description" content="Turn an image into one continuous line drawing in the browser. Contour tracing, approximate TSP stipple, animated stroke, SVG export.">
+<meta name="theme-color" content="#08090c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One Line — a single unbroken stroke">
+<meta property="og:description" content="Turn an image into one continuous line drawing in the browser.">
+<meta property="og:url" content="https://dimassaa.github.io/one-line/">
+<meta property="og:image" content="https://dimassaa.github.io/one-line/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div class="wordmark">
+      <span class="rule"></span>
+      <h1>ONE&nbsp;LINE</h1>
+      <span class="rule"></span>
+    </div>
+    <p class="tagline">A single unbroken stroke through a few thousand points of an image.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="Controls">
+      <section class="block">
+        <h2 class="label">Method</h2>
+        <div class="methods" id="methods">
+          <button class="method active" type="button" data-method="contour">Topography</button>
+          <button class="method" type="button" data-method="stipple">Stipple</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2 class="label">Subject</h2>
+        <div class="sources" id="sources"></div>
+      </section>
+
+      <section class="block">
+        <div class="slider-row">
+          <label for="density"><span id="density-label">Levels</span> <span class="value" id="density-value">10</span></label>
+          <input id="density" type="range" min="4" max="18" step="1" value="10">
+          <p class="hint" id="density-hint">More levels, more contours and shading.</p>
+        </div>
+        <div class="slider-row" id="balance-row" hidden>
+          <label for="balance">Edge / shade <span class="value" id="balance-value">0.85</span></label>
+          <input id="balance" type="range" min="40" max="100" step="1" value="85">
+          <p class="hint">Left weights tone, right weights outlines.</p>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="buttons">
+          <button id="redraw" class="btn primary" type="button">Draw again</button>
+          <button id="replay" class="btn" type="button">Replay stroke</button>
+        </div>
+        <div class="buttons">
+          <button id="svg" class="btn small" type="button" disabled>Export SVG</button>
+          <button id="png" class="btn small" type="button" disabled>Export PNG</button>
+        </div>
+        <label class="toggle">
+          <input id="ghost" type="checkbox">
+          <span>Show source as ghost</span>
+        </label>
+        <label class="toggle">
+          <input id="speed" type="checkbox" checked>
+          <span>Animate the stroke</span>
+        </label>
+      </section>
+
+      <section class="block stats-block">
+        <h2 class="label">Stroke</h2>
+        <dl class="stats" id="stats">
+          <div><dt>points</dt><dd id="stat-points">—</dd></div>
+          <div><dt>length</dt><dd id="stat-length">—</dd></div>
+          <div><dt id="stat-third-label">jumps</dt><dd id="stat-third">—</dd></div>
+          <div><dt>solved in</dt><dd id="stat-time">—</dd></div>
+        </dl>
+      </section>
+
+      <p class="note" id="method-note">Iso-brightness contours, stitched and chained
+        into one continuous stroke. No libraries, no build step.</p>
+    </aside>
+
+    <section class="stage">
+      <div class="frame">
+        <canvas id="canvas" width="880" height="1042" aria-label="Single-line drawing"></canvas>
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+      </div>
+      <div class="under">
+        <span id="status" class="status" role="status">preparing…</span>
+        <button id="upload-btn" class="link" type="button">use your own image</button>
+        <input id="upload" type="file" accept="image/*" hidden>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span>One continuous line · contour fields</span>
+    <span>Portrait: Vermeer, <em>Girl with a Pearl Earring</em> (1665), public domain, via Wikimedia Commons.
+      · <a href="https://github.com/dimassaa/one-line">source</a></span>
+  </footer>
+</div>
+
+<script src="tsp.js"></script>
+<script src="contour.js"></script>
+<script src="assets/portrait-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
